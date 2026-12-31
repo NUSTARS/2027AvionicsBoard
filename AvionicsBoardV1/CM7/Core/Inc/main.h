@@ -90,16 +90,19 @@ void Error_Handler(void);
 /* USER CODE BEGIN Private defines */
 #pragma pack(push, 1)
 
+#ifndef AVIONICS_VECTOR3F_T_DEFINED
+#define AVIONICS_VECTOR3F_T_DEFINED
 typedef struct {
     double x;
     double y;
     double z;
 } Vector3f_t;
+#endif
 
 typedef struct {
 
     // Timing
-    uint32_t timestamp_us;
+    uint32_t timestamp_us_delta; /* Interval since previous stored packet; first is zero. */
     uint32_t packet_counter;
 
     // BMI088
